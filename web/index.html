@@ -6,52 +6,782 @@
 <title>Guxos HelpMe — free, end-to-end encrypted remote help</title>
 <meta name="description" content="Help someone on their Windows PC from any browser. Short code or link, end-to-end encrypted, explicit consent, nothing to install for the helper. Free and open source.">
 <link rel="canonical" href="https://guxos.com/helpme/">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#F6F1E7">
 <meta property="og:title" content="Guxos HelpMe — remote help, end-to-end encrypted">
 <meta property="og:description" content="Help someone on their PC from any browser. Free, open source, nothing to install for the helper.">
 <meta property="og:url" content="https://guxos.com/helpme/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1020;--card:#121a33;--fg:#e8ebf7;--muted:#a5adc6;--line:#243056;--accent:#6366f1;--accent2:#06b6d4;--ok:#22c55e;--bad:#f43f5e;--warn:#f59e0b}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:#a5b4fc}.wrap{max-width:980px;margin:0 auto;padding:0 18px}.hide{display:none!important}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.brand{font-weight:800;text-decoration:none;color:var(--fg);font-size:1.15rem}.brand span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lang{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
-h1{font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:24px 0 12px;letter-spacing:-.02em}.lead{color:var(--muted);font-size:1.1rem;max-width:720px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.card h2{margin:0 0 8px;font-size:1.2rem}
-.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;text-decoration:none}
-.btn:disabled{opacity:.5;cursor:default}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}.btn.small{padding:7px 14px;font-size:.9rem}
-.muted{color:var(--muted);font-size:.9rem}.small{font-size:.8rem;word-break:break-all}
-input.field{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0e1530;color:var(--fg);margin:8px 0}
-input.code{font-size:1.6rem;letter-spacing:.18em;text-align:center;font-weight:700}
-ul.checks{list-style:none;padding:0}ul.checks li{padding:6px 0 6px 28px;position:relative}ul.checks li:before{content:"✓";position:absolute;left:4px;color:var(--accent2);font-weight:800}
-h3{margin:34px 0 8px}footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
-pre{background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:.82rem;white-space:pre-wrap;word-break:break-all}
-.req{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
-.req.new{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(6,182,212,.2)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px}
-.center{max-width:480px;margin:10vh auto;padding:0 18px;text-align:center}
-/* viewer */
-#viewer{position:fixed;inset:0;background:#05070f;flex-direction:column;display:flex}
-#bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#0b1020;border-bottom:1px solid var(--line);flex-wrap:wrap}
-#bar .sp{flex:1}#bar button,#bar select{border:1px solid var(--line);background:#121a33;color:var(--fg);border-radius:9px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer}
-#bar button.stop{background:var(--bad);border-color:var(--bad)}#bar button.hot{border-color:var(--accent2);color:#67e8f9}#state{font-size:.88rem;color:var(--muted)}
-#note{font-size:.8rem;color:var(--warn);padding:4px 12px;background:#120f05;display:none}
+:root{
+  --paper:#F6F1E7;
+  --paper-2:#EDE5D6;
+  --card:#FFFDF9;
+  --ink:#171614;
+  --muted:#5E584F;
+  --line:#DDD4C4;
+  --line-strong:#BFB39F;
+  --accent:#D64526;
+  --accent-dark:#B33419;
+  --sage:#1B7A57;
+  --sage-soft:#E4F3EC;
+  --cobalt:#234B8A;
+  --warn:#B45309;
+  --warn-soft:#FEF3C7;
+  --bad:#C8283B;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --shadow:0 18px 42px -24px rgba(23,22,20,.22),0 2px 6px rgba(23,22,20,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* Subtle organic paper texture + warm watercolor ambient wash */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(62vw 52vw at 12% 8%, rgba(214,69,38,.09), transparent 65%),
+    radial-gradient(54vw 48vw at 88% 18%, rgba(27,122,87,.09), transparent 65%),
+    radial-gradient(50vw 45vw at 52% 95%, rgba(35,75,138,.06), transparent 70%);
+  animation:ambientDrift 18s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes ambientDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-1.5%,1.2%,0) scale(1.04)}
+}
+
+.hide{display:none!important}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:var(--cobalt);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+
+/* Header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 0 18px;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  text-decoration:none;
+  color:var(--ink);
+  font-weight:700;
+  letter-spacing:-.02em;
+  font-size:1.12rem;
+}
+.brand-seal{
+  width:30px;height:30px;
+  border-radius:9px;
+  background:var(--ink);
+  color:var(--paper);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.15rem;
+  box-shadow:3px 3px 0 var(--accent);
+  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;
+}
+.brand:hover .brand-seal{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--accent)}
+.brand span{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.38rem;color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-link{
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--muted);
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:8px;
+  transition:color .2s,background .2s;
+}
+.nav-link:hover{color:var(--ink);background:rgba(23,22,20,.05)}
+.lang{
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  font:600 .84rem var(--sans);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.lang:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:44px;
+  align-items:center;
+  padding:52px 0 42px;
+}
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;gap:32px;padding:34px 0 28px}
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:600 .78rem var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--sage);
+  background:var(--sage-soft);
+  border:1px solid rgba(27,122,87,.22);
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:18px;
+}
+.eyebrow i{
+  width:7px;height:7px;border-radius:50%;background:var(--sage);
+  box-shadow:0 0 0 0 rgba(27,122,87,.5);
+  animation:pulseDot 2.4s infinite;
+}
+@keyframes pulseDot{
+  0%{box-shadow:0 0 0 0 rgba(27,122,87,.55)}
+  70%{box-shadow:0 0 0 8px rgba(27,122,87,0)}
+  100%{box-shadow:0 0 0 0 rgba(27,122,87,0)}
+}
+h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(2.55rem,5.2vw,4.1rem);
+  line-height:1.03;
+  letter-spacing:-.02em;
+  margin:0 0 18px;
+  color:var(--ink);
+}
+.lead{
+  color:var(--muted);
+  font-size:1.06rem;
+  line-height:1.68;
+  max-width:540px;
+  margin:0 0 26px;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  font-size:.86rem;
+  color:var(--muted);
+  font-weight:500;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{width:16px;height:16px;color:var(--accent);flex-shrink:0}
+
+/* Artistic animated hero canvas (editorial SVG diptyque) */
+.art-stage{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.art-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(240px 180px at 85% 15%, rgba(214,69,38,.09), transparent 70%),
+    radial-gradient(220px 180px at 15% 88%, rgba(27,122,87,.1), transparent 70%);
+  pointer-events:none;
+}
+.art-svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.art-wire{
+  stroke-dasharray:6 7;
+  animation:wireFlow 2.2s linear infinite;
+}
+@keyframes wireFlow{
+  from{stroke-dashoffset:26}
+  to{stroke-dashoffset:0}
+}
+.art-float-1{animation:floatA 5.5s ease-in-out infinite}
+.art-float-2{animation:floatB 6.2s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.art-cursor{
+  animation:cursorGlide 5.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes cursorGlide{
+  0%,100%{transform:translate(0,0)}
+  30%{transform:translate(46px,22px)}
+  55%{transform:translate(68px,-8px)}
+  80%{transform:translate(18px,30px)}
+}
+.art-yes{
+  animation:yesGlow 3.6s ease-in-out infinite;
+}
+@keyframes yesGlow{
+  0%,100%{opacity:.85}
+  50%{opacity:1}
+}
+.art-caption{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font:500 .76rem var(--mono);
+  color:var(--muted);
+  position:relative;
+  z-index:1;
+}
+.art-caption strong{color:var(--sage)}
+
+/* Kinetic ticker ribbon */
+.ribbon{
+  margin:10px 0 36px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(255,253,249,.65);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:11px 0;
+}
+.ribbon-track{
+  display:inline-flex;
+  gap:34px;
+  animation:ticker 32s linear infinite;
+  font:600 .8rem var(--mono);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+.ribbon-track span::before{content:"◆ ";color:var(--accent);margin-right:8px}
+@keyframes ticker{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* Main action cards */
+.grid{
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  gap:22px;
+  margin:0 0 28px;
+}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  position:relative;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s;
+}
+.card:hover{border-color:var(--line-strong)}
+.card.primary{
+  border:1.5px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+}
+.card.primary:hover{transform:translate(-1px,-1px)}
+.card-tag{
+  display:inline-block;
+  font:700 .72rem var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.card h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.85rem;
+  line-height:1.15;
+  margin:0 0 8px;
+  color:var(--ink);
+}
+.muted{color:var(--muted);font-size:.93rem}
+.small{font-size:.78rem;word-break:break-all;font-family:var(--mono)}
+
+input.field{
+  width:100%;
+  font:500 1rem var(--sans);
+  padding:13px 16px;
+  border-radius:12px;
+  border:1.5px solid var(--line-strong);
+  background:var(--paper);
+  color:var(--ink);
+  margin:10px 0 14px;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input.field:focus{
+  outline:none;
+  background:#fff;
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(214,69,38,.14);
+}
+input.code{
+  font:700 1.85rem var(--mono);
+  letter-spacing:.22em;
+  text-align:center;
+  padding:16px 14px;
+  background:#fff;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:0;
+  border-radius:12px;
+  padding:13px 24px;
+  font:700 .95rem var(--sans);
+  color:#FFFDF9;
+  background:var(--accent);
+  cursor:pointer;
+  text-decoration:none;
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .2s;
+  box-shadow:0 8px 20px -10px rgba(214,69,38,.7);
+}
+.btn:hover{background:var(--accent-dark);color:#fff;transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(214,69,38,.75)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn.ink{background:var(--ink);box-shadow:0 8px 20px -10px rgba(23,22,20,.5)}
+.btn.ink:hover{background:#2c2a26}
+.btn.ghost{
+  background:transparent;
+  border:1.5px solid var(--line-strong);
+  color:var(--ink);
+  box-shadow:none;
+}
+.btn.ghost:hover{border-color:var(--ink);background:var(--paper)}
+.btn.small{padding:8px 15px;font-size:.86rem}
+
+.sha-box{
+  margin-top:16px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--paper);
+  border:1px dashed var(--line-strong);
+  color:var(--muted);
+}
+
+/* 3 steps editorial strip */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin:38px 0;
+}
+@media(max-width:780px){.steps{grid-template-columns:1fr}}
+.step{
+  background:rgba(255,253,249,.7);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  position:relative;
+}
+.step-num{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:2.4rem;
+  line-height:1;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+.step h3{
+  font:700 1.02rem var(--sans);
+  margin:0 0 6px;
+  color:var(--ink);
+}
+.step p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* Channel card */
+.channel-card{
+  background:linear-gradient(135deg, #FFFDF9 0%, #F4EFE4 100%);
+  border:1px solid var(--line-strong);
+  margin:14px 0 42px;
+}
+.channel-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.channel-row input.field{flex:1;min-width:240px;margin:0}
+
+/* Security section */
+.section-head{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:2.1rem;
+  line-height:1.15;
+  margin:44px 0 18px;
+  color:var(--ink);
+}
+ul.checks{
+  list-style:none;
+  padding:0;
+  margin:0 0 26px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media(max-width:780px){ul.checks{grid-template-columns:1fr}}
+ul.checks li{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 20px 18px 46px;
+  position:relative;
+  font-size:.93rem;
+  color:var(--ink);
+  transition:transform .25s,border-color .25s;
+}
+ul.checks li:hover{transform:translateY(-2px);border-color:var(--sage)}
+ul.checks li::before{
+  content:"✓";
+  position:absolute;
+  left:16px;top:17px;
+  width:22px;height:22px;
+  border-radius:50%;
+  background:var(--sage-soft);
+  color:var(--sage);
+  font:800 .8rem/22px var(--sans);
+  text-align:center;
+}
+
+/* Scam warning callout */
+.scam-box{
+  background:var(--warn-soft);
+  border:1px solid rgba(180,83,9,.28);
+  border-left:4px solid var(--warn);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0 36px;
+}
+.scam-box h3{margin:0 0 6px;font:700 1rem var(--sans);color:#78350F}
+.scam-box p{margin:0;color:#78350F;font-size:.92rem}
+
+/* FAQ accordions */
+.faq-list{display:grid;gap:12px;margin:0 0 36px}
+details.faq{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 20px;
+  transition:border-color .2s;
+}
+details.faq[open]{border-color:var(--line-strong)}
+details.faq summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--ink);
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";
+  font:400 1.4rem/1 var(--mono);
+  color:var(--accent);
+  transition:transform .25s;
+}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin:10px 0 0;font-size:.92rem}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Inbox & Get & Join views */
+pre{
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  padding:12px 14px;
+  overflow-x:auto;
+  font:500 .82rem/1.5 var(--mono);
+  white-space:pre-wrap;
+  word-break:break-all;
+  color:var(--ink);
+}
+.req{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:14px 18px;
+  margin:10px 0;
+  background:var(--card);
+}
+.req.new{border-color:var(--sage);box-shadow:0 0 0 3px rgba(27,122,87,.18)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sage);margin-right:6px}
+.center{
+  position:relative;
+  z-index:1;
+  max-width:500px;
+  margin:9vh auto;
+  padding:32px 28px;
+  text-align:center;
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:22px;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.center h2{font-family:var(--serif);font-weight:400;font-size:2rem;margin:18px 0 8px}
+
+/* Network cross-promo footer (matching warm editorial palette) */
+.gx-net{
+  margin:44px 0 0;
+  padding:30px 0 12px;
+  border-top:1px solid var(--line-strong);
+}
+.gx-net h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.55rem;
+  margin:22px 0 14px;
+  color:var(--ink);
+}
+.gx-net ul{
+  list-style:none;
+  margin:0;padding:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:12px;
+}
+.gx-net li a{
+  display:block;
+  padding:14px 16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  text-decoration:none;
+  color:var(--ink);
+  height:100%;
+  transition:transform .2s,border-color .2s;
+}
+.gx-net li a:hover{border-color:var(--accent);transform:translateY(-2px);color:var(--ink)}
+.gx-net strong{display:block;margin-bottom:4px;font-size:.96rem}
+.gx-net small{display:block;color:var(--muted);line-height:1.45;font-size:.82rem}
+.gx-net .gx-all{display:inline-block;margin-top:14px;font-size:.9rem;font-weight:600}
+
+footer{
+  border-top:1px solid var(--line);
+  margin-top:34px;
+  padding:22px 0 42px;
+  color:var(--muted);
+  font-size:.88rem;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px;
+}
+
+/* Remote screen viewer (intentionally dark for comfortable screen viewing) */
+#viewer{position:fixed;inset:0;z-index:20;background:#080A0F;flex-direction:column;display:flex;color:#E8EBF7}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#11141C;border-bottom:1px solid #262B38;flex-wrap:wrap}
+#bar .brand{color:#F6F1E7;font-size:1rem}
+#bar .brand span{color:#F27252;font-size:1.2rem}
+#bar .sp{flex:1}
+#bar button,#bar select{
+  border:1px solid #2F3647;
+  background:#1A1F2B;
+  color:#E8EBF7;
+  border-radius:9px;
+  padding:6px 12px;
+  font:600 .86rem var(--sans);
+  cursor:pointer;
+}
+#bar button:hover{border-color:#5A6580}
+#bar button.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+#bar button.hot{border-color:#22C55E;color:#86EFAC}
+#state{font-size:.86rem;color:#9CA3AF}
+#note{font-size:.82rem;color:#FCD34D;padding:5px 14px;background:#1E190A;display:none}
 #stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;outline:none}
-#wrapc{position:relative;line-height:0}#screen{max-width:100%;max-height:calc(100vh - 60px);display:block;background:#000;cursor:none;touch-action:none}
+#wrapc{position:relative;line-height:0}
+#screen{max-width:100%;max-height:calc(100vh - 60px);display:block;background:#000;cursor:none;touch-action:none}
 #cur{position:absolute;width:12px;height:12px;margin:-1px 0 0 -1px;pointer-events:none;border-left:2px solid #fff;border-top:2px solid #fff;filter:drop-shadow(0 0 1px #000);display:none}
 #kbd{position:absolute;opacity:0;width:1px;height:1px;left:-10px}
+
+@media(prefers-reduced-motion:reduce){
+  body::before,.eyebrow i,.art-wire,.art-float-1,.art-float-2,.art-cursor,.art-yes,.ribbon-track{animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
 
 <!-- landing -->
 <div id="site" class="hide"><div class="wrap">
-  <header><a class="brand" href="/helpme/">guxos <span>HelpMe</span></a><button class="lang">FR · Français</button></header>
-  <h1 data-en="Help someone on their PC, from any browser" data-fr="Aidez quelqu'un sur son PC, depuis n'importe quel navigateur">Help someone on their PC, from any browser</h1>
-  <p class="lead" data-en="The person who needs help runs a tiny program and reads you a 9-digit code. You type it here — on a PC, a Mac or a phone — and see their screen. Free, open source, end-to-end encrypted." data-fr="La personne qui a besoin d'aide lance un petit programme et vous dicte un code à 9 chiffres. Vous le saisissez ici — sur PC, Mac ou téléphone — et vous voyez son écran. Gratuit, open source, chiffré de bout en bout.">The person who needs help runs a tiny program and reads you a 9-digit code. You type it here — on a PC, a Mac or a phone — and see their screen. Free, open source, end-to-end encrypted.</p>
-  <div class="grid">
-    <div class="card">
+  <header>
+    <a class="brand" href="/helpme/"><span class="brand-seal">H</span>guxos <span>HelpMe</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="https://github.com/webgisman/helpme" target="_blank" rel="noopener">GitHub</a>
+      <button class="lang">FR · Français</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i></i><span data-en="Open source · AGPL-3.0 · 8 MB portable" data-fr="Open source · AGPL-3.0 · 8 Mo portable">Open source · AGPL-3.0 · 8 MB portable</span></div>
+      <h1 data-en="Help someone on their PC, from any browser" data-fr="Aidez quelqu'un sur son PC, depuis n'importe quel navigateur">Help someone on their PC, from any browser</h1>
+      <p class="lead" data-en="The person who needs help runs a tiny program and reads you a 9-digit code. You type it here — on a PC, a Mac or a phone — and see their screen. Free, open source, end-to-end encrypted." data-fr="La personne qui a besoin d'aide lance un petit programme et vous dicte un code à 9 chiffres. Vous le saisissez ici — sur PC, Mac ou téléphone — et vous voyez son écran. Gratuit, open source, chiffré de bout en bout.">The person who needs help runs a tiny program and reads you a 9-digit code. You type it here — on a PC, a Mac or a phone — and see their screen. Free, open source, end-to-end encrypted.</p>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><em style="font-style:normal" data-en="SPAKE2 + AES-128-GCM" data-fr="SPAKE2 + AES-128-GCM">SPAKE2 + AES-128-GCM</em></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-en="Explicit “Yes” every time" data-fr="Accord « Oui » à chaque fois">Explicit “Yes” every time</em></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><em style="font-style:normal" data-en="Zero install for the helper" data-fr="Rien à installer côté aidant">Zero install for the helper</em></span>
+      </div>
+    </div>
+
+    <!-- Custom editorial animated illustration -->
+    <div class="art-stage" id="artStage" aria-hidden="true">
+      <svg class="art-svg" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Decorative background arcs -->
+        <circle cx="96" cy="160" r="88" stroke="#DDD4C4" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="364" cy="155" r="82" stroke="#DDD4C4" stroke-width="1" stroke-dasharray="3 5"/>
+
+        <!-- Encrypted bridge wire -->
+        <path id="bridgePath" d="M178 148 C 215 92, 245 92, 282 148" stroke="#1B7A57" stroke-width="2.2" class="art-wire"/>
+        <path d="M178 164 C 215 218, 245 218, 282 164" stroke="#D64526" stroke-width="1.6" stroke-dasharray="4 6" opacity=".65" class="art-wire"/>
+
+        <!-- Animated encrypted packet traveling along upper wire -->
+        <g>
+          <circle r="6" fill="#1B7A57">
+            <animateMotion dur="2.8s" repeatCount="indefinite" path="M178 148 C 215 92, 245 92, 282 148"/>
+          </circle>
+          <circle r="4" fill="#D64526">
+            <animateMotion dur="3.4s" repeatCount="indefinite" path="M282 164 C 245 218, 215 218, 178 164"/>
+          </circle>
+        </g>
+
+        <!-- Center E2EE seal -->
+        <g transform="translate(206 130)">
+          <rect width="48" height="48" rx="14" fill="#FFFDF9" stroke="#171614" stroke-width="1.6"/>
+          <path d="M18 23v-4a6 6 0 0 1 12 0v4" stroke="#1B7A57" stroke-width="2" stroke-linecap="round"/>
+          <rect x="15" y="23" width="18" height="13" rx="3.5" fill="#1B7A57"/>
+          <circle cx="24" cy="29.5" r="1.8" fill="#FFFDF9"/>
+        </g>
+
+        <!-- Left card: Windows Host (HelpMe.exe) -->
+        <g class="art-float-1">
+          <rect x="18" y="64" width="164" height="184" rx="14" fill="#F6F1E7" stroke="#171614" stroke-width="1.6"/>
+          <rect x="18" y="64" width="164" height="28" rx="14" fill="#EDE5D6"/>
+          <rect x="18" y="78" width="164" height="14" fill="#EDE5D6"/>
+          <line x1="18" y1="92" x2="182" y2="92" stroke="#171614" stroke-width="1.2"/>
+          <circle cx="32" cy="78" r="3.5" fill="#D64526"/>
+          <text x="43" y="82" font-family="Plus Jakarta Sans,sans-serif" font-size="9.5" font-weight="700" fill="#171614">HelpMe.exe</text>
+
+          <text x="32" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#5E584F">9-digit code</text>
+          <rect x="30" y="122" width="140" height="36" rx="8" fill="#FFFDF9" stroke="#BFB39F" stroke-width="1.2"/>
+          <text x="100" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#171614" id="artCode">482 917 305</text>
+
+          <!-- Consent pill -->
+          <rect x="30" y="170" width="140" height="34" rx="8" fill="#E4F3EC" stroke="#1B7A57" stroke-width="1.1" class="art-yes"/>
+          <circle cx="44" cy="187" r="4" fill="#1B7A57"/>
+          <text x="55" y="190" font-family="Plus Jakarta Sans,sans-serif" font-size="9.5" font-weight="700" fill="#1B7A57">Consent: Yes ✓</text>
+
+          <rect x="30" y="214" width="66" height="20" rx="6" fill="#FFFDF9" stroke="#DDD4C4"/>
+          <text x="63" y="227" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="600" fill="#5E584F">Admin</text>
+          <rect x="104" y="214" width="66" height="20" rx="6" fill="#C8283B"/>
+          <text x="137" y="227" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#FFFDF9">Stop</text>
+        </g>
+
+        <!-- Right card: Helper Browser -->
+        <g class="art-float-2">
+          <rect x="278" y="54" width="166" height="202" rx="14" fill="#171614" stroke="#171614" stroke-width="1.6"/>
+          <circle cx="294" cy="70" r="3.2" fill="#D64526"/>
+          <circle cx="305" cy="70" r="3.2" fill="#F59E0B"/>
+          <circle cx="316" cy="70" r="3.2" fill="#22C55E"/>
+          <rect x="328" y="63" width="104" height="14" rx="5" fill="#262522"/>
+          <text x="336" y="73" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#C8C1B4">guxos.com/helpme</text>
+
+          <!-- Remote screen inside browser -->
+          <rect x="288" y="88" width="146" height="118" rx="8" fill="#234B8A"/>
+          <rect x="298" y="100" width="96" height="68" rx="6" fill="#FFFDF9"/>
+          <rect x="306" y="110" width="46" height="6" rx="3" fill="#171614" opacity=".75"/>
+          <rect x="306" y="122" width="76" height="5" rx="2.5" fill="#DDD4C4"/>
+          <rect x="306" y="133" width="62" height="5" rx="2.5" fill="#DDD4C4"/>
+          <rect x="306" y="146" width="38" height="14" rx="4" fill="#1B7A57"/>
+
+          <!-- Animated remote cursor -->
+          <g class="art-cursor">
+            <path d="M324 128 L324 146 L329 142 L333 149 L336 147 L332 140 L338 140 Z" fill="#D64526" stroke="#FFFDF9" stroke-width="1.2"/>
+          </g>
+
+          <!-- Viewer status bar -->
+          <rect x="288" y="216" width="146" height="28" rx="7" fill="#262522"/>
+          <circle cx="300" cy="230" r="3.5" fill="#22C55E"/>
+          <text x="310" y="233" font-family="JetBrains Mono,monospace" font-size="8.2" fill="#E8EBF7">E2EE · H.264</text>
+          <rect x="392" y="222" width="34" height="16" rx="4" fill="#C8283B"/>
+          <text x="409" y="233" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" font-weight="700" fill="#FFFDF9">End</text>
+        </g>
+      </svg>
+      <div class="art-caption">
+        <span>HOST (WINDOWS) ⇄ BLIND RELAY ⇄ BROWSER</span>
+        <strong>AES-128-GCM</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle kinetic marquee -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>SPAKE2 RFC 9382</span>
+      <span>AES-128-GCM End-to-End</span>
+      <span>8 MB Portable Windows Exe</span>
+      <span>Zero Install for Helper</span>
+      <span>Adaptive JPEG + H.264</span>
+      <span>Self-Hostable Docker Relay</span>
+      <span>Open Source AGPL-3.0</span>
+      <span>SPAKE2 RFC 9382</span>
+      <span>AES-128-GCM End-to-End</span>
+      <span>8 MB Portable Windows Exe</span>
+      <span>Zero Install for Helper</span>
+      <span>Adaptive JPEG + H.264</span>
+      <span>Self-Hostable Docker Relay</span>
+      <span>Open Source AGPL-3.0</span>
+    </div>
+  </div>
+
+  <!-- Primary interactive cards -->
+  <div class="grid reveal">
+    <div class="card primary">
+      <span class="card-tag" data-en="Helper · Any browser" data-fr="Aidant · N'importe quel navigateur">Helper · Any browser</span>
       <h2 data-en="I'm helping someone" data-fr="J'aide quelqu'un">I'm helping someone</h2>
       <p class="muted" data-en="Enter the code shown in their HelpMe window:" data-fr="Saisissez le code affiché dans leur fenêtre HelpMe :">Enter the code shown in their HelpMe window:</p>
       <input class="field code" id="codein" inputmode="numeric" autocomplete="off" placeholder="123 456 789" maxlength="11">
@@ -59,71 +789,138 @@ pre{background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:1
       <p class="muted" id="codemsg"></p>
     </div>
     <div class="card">
+      <span class="card-tag" data-en="Host · Windows 10 / 11" data-fr="Personne aidée · Windows 10 / 11">Host · Windows 10 / 11</span>
       <h2 data-en="I need help" data-fr="J'ai besoin d'aide">I need help</h2>
       <p class="muted" data-en="Download HelpMe (Windows 10/11, 8 MB, nothing to install), run it, and give the code it shows to the person helping you." data-fr="Téléchargez HelpMe (Windows 10/11, 8 Mo, rien à installer), lancez-le et donnez le code affiché à la personne qui vous aide.">Download HelpMe (Windows 10/11, 8 MB, nothing to install), run it, and give the code it shows to the person helping you.</p>
-      <p><a class="btn" href="/helpme/HelpMe.exe" download data-en="Download HelpMe.exe" data-fr="Télécharger HelpMe.exe">Download HelpMe.exe</a></p>
-      <p class="muted small">SHA-256 : <span class="sha">…</span></p>
+      <p style="margin:20px 0 0"><a class="btn ink" href="/helpme/HelpMe.exe" download data-en="Download HelpMe.exe" data-fr="Télécharger HelpMe.exe">Download HelpMe.exe</a></p>
+      <div class="sha-box small">SHA-256 : <span class="sha">…</span></div>
     </div>
   </div>
 
-  <div class="card">
+  <!-- 3-step editorial flow -->
+  <section class="steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3 data-en="Run one portable file" data-fr="Lancez un seul fichier">Run one portable file</h3>
+      <p data-en="No installer, no account, no background service. Close the window and the session disappears." data-fr="Aucune installation, aucun compte, aucun service caché. Fermez la fenêtre et la session disparaît.">No installer, no account, no background service. Close the window and the session disappears.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3 data-en="Read the 9-digit code" data-fr="Dictez le code à 9 chiffres">Read the 9-digit code</h3>
+      <p data-en="SPAKE2 turns the short code into an end-to-end key so the relay server can never peek or guess offline." data-fr="SPAKE2 transforme ce code court en clé de bout en bout : le relais ne peut jamais voir ni tester hors ligne.">SPAKE2 turns the short code into an end-to-end key so the relay server can never peek or guess offline.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3 data-en="Approve & fix together" data-fr="Acceptez et dépannez">Approve &amp; fix together</h3>
+      <p data-en="Explicit Windows dialog (defaults to No), two-way clipboard, multi-monitor, and automatic H.264 video." data-fr="Accord explicite Windows (« Non » par défaut), presse-papiers dans les deux sens, multi-écrans et H.264 auto.">Explicit Windows dialog (defaults to No), two-way clipboard, multi-monitor, and automatic H.264 video.</p>
+    </div>
+  </section>
+
+  <!-- Help channels -->
+  <div class="card channel-card reveal">
+    <span class="card-tag" data-en="Zero-account inbox · ECDH P-256" data-fr="Boîte de réception sans compte · ECDH P-256">Zero-account inbox · ECDH P-256</span>
     <h2 data-en="Receive help requests (families, IT departments)" data-fr="Recevoir les demandes d'aide (familles, services informatiques)">Receive help requests (families, IT departments)</h2>
     <p class="muted" data-en="Create your help channel once. People you help get a personal HelpMe with a “Request help” button: their request, with the code, appears on your page. Requests are encrypted for you only." data-fr="Créez votre canal d'aide une fois. Les personnes que vous aidez reçoivent un HelpMe personnalisé avec un bouton « Demander de l'aide » : leur demande, avec le code, arrive sur votre page. Les demandes sont chiffrées pour vous seul.">Create your help channel once. People you help get a personal HelpMe with a “Request help” button: their request, with the code, appears on your page. Requests are encrypted for you only.</p>
     <div id="mychannels"></div>
-    <input class="field" id="chname" maxlength="40" data-ph-en="Your name as they will see it (e.g. IT support, Tom)" data-ph-fr="Votre nom tel qu'ils le verront (ex. : Service informatique, Thomas)">
-    <button class="btn" id="chcreate" data-en="Create my help channel" data-fr="Créer mon canal d'aide">Create my help channel</button>
-    <div id="chres"></div>
+    <div class="channel-row">
+      <input class="field" id="chname" maxlength="40" data-ph-en="Your name as they will see it (e.g. IT support, Tom)" data-ph-fr="Votre nom tel qu'ils le verront (ex. : Service informatique, Thomas)">
+      <button class="btn" id="chcreate" data-en="Create my help channel" data-fr="Créer mon canal d'aide">Create my help channel</button>
+    </div>
+    <div id="chres" class="muted" style="margin-top:8px"></div>
   </div>
 
-  <h3 data-en="Built to be safe" data-fr="Conçu pour être sûr">Built to be safe</h3>
-  <ul class="checks">
+  <!-- Security -->
+  <h3 class="section-head reveal" data-en="Built to be safe" data-fr="Conçu pour être sûr">Built to be safe</h3>
+  <ul class="checks reveal">
     <li data-en="End-to-end encryption: with a link, the key is in the part after #, never sent to a server; with a code, both sides derive the key with SPAKE2, so even our relay cannot test codes offline." data-fr="Chiffrement de bout en bout : avec un lien, la clé est dans la partie après #, jamais envoyée à un serveur ; avec un code, les deux côtés calculent la clé avec SPAKE2, si bien que même notre relais ne peut pas tester des codes hors ligne.">End-to-end encryption.</li>
     <li data-en="A code dies after 3 wrong attempts. Explicit consent every time: nothing is shared until the person clicks “Yes”, and they can stop at any time." data-fr="Un code est annulé après 3 essais faux. Accord explicite à chaque fois : rien n'est partagé avant que la personne clique sur « Oui », et elle peut arrêter à tout moment.">A code dies after 3 wrong attempts.</li>
     <li data-en="No account, no password, no unattended access: a session only exists while the HelpMe window is open." data-fr="Pas de compte, pas de mot de passe, pas d'accès sans surveillance : une session n'existe que tant que la fenêtre HelpMe est ouverte.">No account, no password, no unattended access.</li>
     <li><span data-en="Open source (AGPL-3.0): " data-fr="Open source (AGPL-3.0) : ">Open source (AGPL-3.0): </span><a href="https://github.com/webgisman/helpme" rel="noopener">github.com/webgisman/helpme</a></li>
   </ul>
-  <h3 data-en="Beware of scams" data-fr="Attention aux arnaques">Beware of scams</h3>
-  <p class="muted" data-en="Never run HelpMe because someone called you out of the blue (fake bank, fake Microsoft or antivirus support). Only use it with people you know and asked for help." data-fr="Ne lancez jamais HelpMe parce que quelqu'un vous a appelé sans que vous l'ayez demandé (faux conseiller bancaire, faux support Microsoft ou antivirus). Utilisez-le seulement avec des personnes que vous connaissez et à qui vous avez demandé de l'aide.">Never run HelpMe because someone called you out of the blue.</p>
-  <h3>FAQ</h3>
-  <p><strong data-en="Windows says “Windows protected your PC”." data-fr="Windows affiche « Windows a protégé votre ordinateur ».">Windows says “Windows protected your PC”.</strong><br><span class="muted" data-en="HelpMe is not code-signed yet. Click “More info”, then “Run anyway”. Check the SHA-256 above if you wish." data-fr="HelpMe n'est pas encore signé. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Vous pouvez vérifier l'empreinte SHA-256 ci-dessus.">HelpMe is not code-signed yet.</span></p>
-  <p><strong data-en="Administrator prompts?" data-fr="Fenêtres administrateur ?">Administrator prompts?</strong><br><span class="muted" data-en="Windows blocks remote input on elevated windows. The person clicks “Run as administrator” in HelpMe (and types the admin password you give them): you can then use elevated windows too." data-fr="Windows bloque le contrôle à distance des fenêtres élevées. La personne clique sur « Relancer en administrateur » dans HelpMe (et saisit le mot de passe administrateur que vous lui donnez) : vous pouvez alors les utiliser aussi.">Windows blocks remote input on elevated windows.</span></p>
-  <p><strong data-en="Deploying in a company?" data-fr="Déploiement en entreprise ?">Deploying in a company?</strong><br><span class="muted" data-en="Create a channel above, then deploy HelpMe.exe with the helpme.json file it gives you (GPO, Intune…). Allow wss://guxos.com on port 443 and exclude it from SSL inspection; whitelist the SHA-256 in your antivirus." data-fr="Créez un canal ci-dessus, puis déployez HelpMe.exe avec le fichier helpme.json fourni (GPO, Intune…). Autorisez wss://guxos.com sur le port 443 et excluez-le de l'inspection SSL ; ajoutez l'empreinte SHA-256 en exception dans votre antivirus.">Create a channel, deploy HelpMe.exe with helpme.json.</span></p>
-  <style>.gx-net{max-width:1200px;margin:30px auto 0;padding:24px 6%;border-top:1px solid rgba(127,127,127,.25)}.gx-net h2{font-size:20px;margin:18px 0 12px}.gx-net ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}.gx-net li a{display:block;padding:12px 14px;border:1px solid rgba(127,127,127,.25);border-radius:12px;text-decoration:none;color:inherit;height:100%;box-sizing:border-box}.gx-net li a:hover{border-color:currentColor}.gx-net strong{display:block;margin-bottom:4px}.gx-net small{display:block;opacity:.8;line-height:1.45}.gx-net .gx-all{display:inline-block;margin-top:12px;font-size:14px}</style><section class="gx-net" id="apps"><h2>Our apps &amp; software · Nos applis et logiciels</h2><ul><li><a href="https://play.google.com/store/apps/details?id=com.guxos.findoo&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Findoo</strong><small>On-demand family GPS locator, 0% idle battery.<br>Localisateur GPS familial à la demande, batterie à 0 % en veille.</small></a></li><li><a href="/helpme/"><strong>HelpMe</strong><small>Help someone on their Windows PC from your browser. Free, open source, end-to-end encrypted.<br>Aidez quelqu'un sur son PC Windows depuis votre navigateur. Gratuit, open source, chiffré de bout en bout.</small></a></li><li><a href="https://play.google.com/store/apps/details?id=com.guxos.pokercoach&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Poker Coach</strong><small>Learn video poker with a coach that shows the best play. Free, no real money.<br>Apprends le vidéo poker avec un coach qui montre le meilleur choix. Gratuit, sans argent réel.</small></a></li><li><a href="https://play.google.com/store/apps/details?id=com.ziovox.app&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Ziovox</strong><small>Clash with ideas, not weapons: discover your political profile and your tribe.<br>Affronte les autres avec des idées : découvre ton profil politique et ta tribu.</small></a></li><li><a href="https://play.google.com/store/apps/details?id=com.novgov.game&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Novgov</strong><small>Conquer your real city, district by district, in turn-based strategy battles.<br>Conquiers ta vraie ville quartier par quartier, en stratégie au tour par tour.</small></a></li></ul><a class="gx-all" href="https://play.google.com/store/apps/dev?id=6151665615689832588" target="_blank" rel="noopener">All our apps on Google Play → · Toutes nos applis sur Google Play →</a><h2>Our other websites · Nos autres sites</h2><ul><li><a href="https://iabig.com/" target="_blank" rel="noopener"><strong>iabig.com</strong><small>See your website the way AI sees it; iabig Monitor alerts you for free when it goes down.<br>Voir votre site comme les IA le voient ; iabig Monitor vous alerte gratuitement s'il tombe.</small></a></li><li><a href="https://risof.com/" target="_blank" rel="noopener"><strong>risof.com</strong><small>French everyday tools: school holidays, fuel and property prices, HEIC to JPG converter.<br>Outils pratiques : vacances scolaires, prix des carburants et de l'immobilier, convertisseur HEIC en JPG.</small></a></li><li><a href="https://novgov.com/" target="_blank" rel="noopener"><strong>novgov.com</strong><small>Novgov, the strategy game played in your real city.<br>Novgov, le jeu de stratégie dans votre vraie ville.</small></a></li><li><a href="https://ziovox.com/" target="_blank" rel="noopener"><strong>ziovox.com</strong><small>Ziovox, the game of ideas: take the test and find your political tribe.<br>Ziovox, le jeu d'idées : faites le test et découvrez votre tribu politique.</small></a></li></ul></section>
-  <footer>© Guxos · <a href="/">guxos.com</a> · <a href="https://github.com/webgisman/helpme" rel="noopener">GitHub</a> · <a href="mailto:contact@guxos.com">contact@guxos.com</a></footer>
+
+  <div class="scam-box reveal">
+    <h3 data-en="Beware of scams" data-fr="Attention aux arnaques">Beware of scams</h3>
+    <p data-en="Never run HelpMe because someone called you out of the blue (fake bank, fake Microsoft or antivirus support). Only use it with people you know and asked for help." data-fr="Ne lancez jamais HelpMe parce que quelqu'un vous a appelé sans que vous l'ayez demandé (faux conseiller bancaire, faux support Microsoft ou antivirus). Utilisez-le seulement avec des personnes que vous connaissez et à qui vous avez demandé de l'aide.">Never run HelpMe because someone called you out of the blue.</p>
+  </div>
+
+  <!-- FAQ -->
+  <h3 class="section-head reveal">FAQ</h3>
+  <div class="faq-list reveal">
+    <details class="faq" open>
+      <summary data-en="Windows says “Windows protected your PC”." data-fr="Windows affiche « Windows a protégé votre ordinateur ».">Windows says “Windows protected your PC”.</summary>
+      <p class="muted" data-en="HelpMe is not code-signed yet. Click “More info”, then “Run anyway”. Check the SHA-256 above if you wish." data-fr="HelpMe n'est pas encore signé. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Vous pouvez vérifier l'empreinte SHA-256 ci-dessus.">HelpMe is not code-signed yet.</p>
+    </details>
+    <details class="faq">
+      <summary data-en="Administrator prompts?" data-fr="Fenêtres administrateur ?">Administrator prompts?</summary>
+      <p class="muted" data-en="Windows blocks remote input on elevated windows. The person clicks “Run as administrator” in HelpMe (and types the admin password you give them): you can then use elevated windows too." data-fr="Windows bloque le contrôle à distance des fenêtres élevées. La personne clique sur « Relancer en administrateur » dans HelpMe (et saisit le mot de passe administrateur que vous lui donnez) : vous pouvez alors les utiliser aussi.">Windows blocks remote input on elevated windows.</p>
+    </details>
+    <details class="faq">
+      <summary data-en="Deploying in a company?" data-fr="Déploiement en entreprise ?">Deploying in a company?</summary>
+      <p class="muted" data-en="Create a channel above, then deploy HelpMe.exe with the helpme.json file it gives you (GPO, Intune…). Allow wss://guxos.com on port 443 and exclude it from SSL inspection; whitelist the SHA-256 in your antivirus." data-fr="Créez un canal ci-dessus, puis déployez HelpMe.exe avec le fichier helpme.json fourni (GPO, Intune…). Autorisez wss://guxos.com sur le port 443 et excluez-le de l'inspection SSL ; ajoutez l'empreinte SHA-256 en exception dans votre antivirus.">Create a channel, deploy HelpMe.exe with helpme.json.</p>
+    </details>
+  </div>
+
+  <!-- Network apps & websites -->
+  <section class="gx-net reveal" id="apps">
+    <h2>Our apps &amp; software · Nos applis et logiciels</h2>
+    <ul>
+      <li><a href="https://play.google.com/store/apps/details?id=com.guxos.flopkeep&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>FlopKeep</strong><small>Medieval castle defense where poker hands cast elemental spells. Offline, no real money.<br>Défense de château médiéval où chaque main de poker lance un sort. Hors ligne, sans argent réel.</small></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.guxos.pdf&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Guxos PDF</strong><small>Simple Android PDF reader that auto-saves &amp; renames your files. Ad-free, offline. Also free web tools on guxos.com/pdf.<br>Lecteur PDF Android léger qui range et renomme vos PDF. Sans pub, hors ligne (+ outils web sur guxos.com/pdf).</small></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.guxos.coupenuit&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>NightCut</strong><small>Sleep timer that really cuts Wi-Fi, 4G/5G &amp; Bluetooth or powers off your phone. No root.<br>Minuteur qui coupe vraiment Wi-Fi, 4G/5G et Bluetooth ou éteint le téléphone. Sans root.</small></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.guxos.findoo&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Findoo</strong><small>On-demand family GPS locator, 0% idle battery.<br>Localisateur GPS familial à la demande, batterie à 0 % en veille.</small></a></li>
+      <li><a href="/helpme/"><strong>HelpMe</strong><small>Help someone on their Windows PC from your browser. Free, open source, end-to-end encrypted.<br>Aidez quelqu'un sur son PC Windows depuis votre navigateur. Gratuit, open source, chiffré de bout en bout.</small></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.guxos.pokercoach&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Poker Coach</strong><small>Learn video poker with a coach that shows the best play. Free, no real money.<br>Apprends le vidéo poker avec un coach qui montre le meilleur choix. Gratuit, sans argent réel.</small></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.ziovox.app&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Ziovox</strong><small>Clash with ideas, not weapons: discover your political profile and your tribe.<br>Affronte les autres avec des idées : découvre ton profil politique et ta tribu.</small></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.novgov.game&amp;referrer=utm_source%3Dguxos%26utm_medium%3Dfooter%26utm_campaign%3Dcross_promo" target="_blank" rel="noopener"><strong>Novgov</strong><small>Conquer your real city, district by district, in turn-based strategy battles.<br>Conquiers ta vraie ville quartier par quartier, en stratégie au tour par tour.</small></a></li>
+    </ul>
+    <a class="gx-all" href="https://play.google.com/store/apps/dev?id=6151665615689832588" target="_blank" rel="noopener">All our apps on Google Play → · Toutes nos applis sur Google Play →</a>
+    <h2>Our other websites · Nos autres sites</h2>
+    <ul>
+      <li><a href="https://iabig.com/" target="_blank" rel="noopener"><strong>iabig.com</strong><small>See your website the way AI sees it; iabig Monitor alerts you for free when it goes down.<br>Voir votre site comme les IA le voient ; iabig Monitor vous alerte gratuitement s'il tombe.</small></a></li>
+      <li><a href="https://risof.com/" target="_blank" rel="noopener"><strong>risof.com</strong><small>French everyday tools: school holidays, fuel and property prices, HEIC to JPG converter.<br>Outils pratiques : vacances scolaires, prix des carburants et de l'immobilier, convertisseur HEIC en JPG.</small></a></li>
+      <li><a href="https://novgov.com/" target="_blank" rel="noopener"><strong>novgov.com</strong><small>Novgov, the strategy game played in your real city.<br>Novgov, le jeu de stratégie dans votre vraie ville.</small></a></li>
+      <li><a href="https://ziovox.com/" target="_blank" rel="noopener"><strong>ziovox.com</strong><small>Ziovox, the game of ideas: take the test and find your political tribe.<br>Ziovox, le jeu d'idées : faites le test et découvrez votre tribu politique.</small></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>© Guxos · <a href="/">guxos.com</a> · <a href="/privacy">Privacy</a></span>
+    <span><a href="https://github.com/webgisman/helpme" rel="noopener">GitHub (AGPL-3.0)</a> · <a href="mailto:contact@guxos.com">contact@guxos.com</a></span>
+  </footer>
 </div></div>
 
 <!-- personal download page (#get=…) -->
 <div id="get" class="hide"><div class="center">
-  <a class="brand" href="/helpme/">guxos <span>HelpMe</span></a>
+  <a class="brand" href="/helpme/"><span class="brand-seal">H</span>guxos <span>HelpMe</span></a>
   <h2 id="gettitle"></h2>
   <p class="muted" data-en="Download your personal HelpMe (Windows 10/11, nothing to install). When you need help, open it and click “Request help”." data-fr="Téléchargez votre HelpMe personnel (Windows 10/11, rien à installer). Quand vous avez besoin d'aide, ouvrez-le et cliquez sur « Demander de l'aide ».">Download your personal HelpMe.</p>
-  <p><a class="btn" id="getdl" href="/helpme/HelpMe.exe" data-en="Download HelpMe" data-fr="Télécharger HelpMe">Download HelpMe</a></p>
+  <p style="margin:22px 0 14px"><a class="btn" id="getdl" href="/helpme/HelpMe.exe" data-en="Download HelpMe" data-fr="Télécharger HelpMe">Download HelpMe</a></p>
   <p class="muted small" data-en="Keep the file name: it tells HelpMe who to send your requests to." data-fr="Gardez le nom du fichier : il indique à HelpMe à qui envoyer vos demandes.">Keep the file name.</p>
 </div></div>
 
 <!-- helper inbox (#inbox=…) -->
 <div id="inbox" class="hide"><div class="wrap">
-  <header><a class="brand" href="/helpme/">guxos <span>HelpMe</span></a><button class="lang">FR · Français</button></header>
-  <h1 id="inboxtitle"></h1>
+  <header><a class="brand" href="/helpme/"><span class="brand-seal">H</span>guxos <span>HelpMe</span></a><button class="lang">FR · Français</button></header>
+  <h1 id="inboxtitle" style="margin-top:30px"></h1>
   <p class="muted"><span id="inboxstate"></span> · <a href="#" id="notifbtn" data-en="Enable notifications" data-fr="Activer les notifications">Enable notifications</a></p>
   <div id="reqs"></div>
   <p class="muted" id="noreq" data-en="No request yet. Keep this page open: new requests appear here with a sound. Requests are kept 1 hour." data-fr="Aucune demande pour l'instant. Gardez cette page ouverte : les nouvelles demandes apparaissent ici avec un son. Elles sont conservées 1 heure.">No request yet.</p>
-  <h3 data-en="Share with the people you help" data-fr="À partager avec les personnes que vous aidez">Share with the people you help</h3>
+  <h3 class="section-head" style="font-size:1.65rem" data-en="Share with the people you help" data-fr="À partager avec les personnes que vous aidez">Share with the people you help</h3>
   <p class="muted" data-en="Personal download link (they will have a “Request help” button):" data-fr="Lien de téléchargement personnel (ils auront un bouton « Demander de l'aide ») :">Personal download link:</p>
   <pre id="sharelink"></pre>
   <p class="muted" data-en="IT departments — put this helpme.json next to HelpMe.exe on every PC:" data-fr="Services informatiques — placez ce helpme.json à côté de HelpMe.exe sur chaque PC :">IT departments — helpme.json:</p>
   <pre id="cfgjson"></pre>
-  <p class="muted small" data-en="Bookmark this page: its address is your private key. Anyone with it can read your requests." data-fr="Ajoutez cette page à vos favoris : son adresse est votre clé privée. Quiconque la possède peut lire vos demandes.">Bookmark this page.</p>
+  <p class="muted small" style="margin-bottom:44px" data-en="Bookmark this page: its address is your private key. Anyone with it can read your requests." data-fr="Ajoutez cette page à vos favoris : son adresse est votre clé privée. Quiconque la possède peut lire vos demandes.">Bookmark this page.</p>
 </div></div>
 
 <!-- connecting -->
 <div id="join" class="hide"><div class="center">
-  <a class="brand" href="/helpme/">guxos <span>HelpMe</span></a>
+  <a class="brand" href="/helpme/"><span class="brand-seal">H</span>guxos <span>HelpMe</span></a>
   <h2 data-en="Connect to the shared screen" data-fr="Se connecter à l'écran partagé">Connect to the shared screen</h2>
   <p class="muted" data-en="Your first name will be shown to the person you help, who must accept." data-fr="Votre prénom sera affiché à la personne aidée, qui devra accepter.">Your first name will be shown to the person you help.</p>
   <input class="field" id="name" maxlength="40" autocomplete="given-name">
   <button class="btn" id="go" data-en="Connect" data-fr="Se connecter">Connect</button>
-  <p class="muted" id="jstate"></p>
+  <p class="muted" id="jstate" style="margin-top:12px"></p>
 </div></div>
 
 <!-- viewer -->
@@ -140,6 +937,34 @@ pre{background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:1
   <div id="note"></div>
   <div id="stage" tabindex="0"><div id="wrapc"><canvas id="screen" width="16" height="9"></canvas><div id="cur"></div></div><input id="kbd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 </div>
+
+<script>
+// Subtle scroll reveal & gentle interactive tilt on the hero illustration (purely decorative)
+(function(){
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold: 0.08});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+  var stage = document.getElementById("artStage");
+  if (stage && window.matchMedia("(pointer:fine)").matches) {
+    stage.addEventListener("mousemove", function(e){
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      stage.style.transform = "perspective(900px) rotateY(" + (x * 4).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg)";
+    });
+    stage.addEventListener("mouseleave", function(){ stage.style.transform = ""; });
+  }
+  // Gentle demo code rotation in the hero illustration
+  var codes = ["482 917 305", "739 204 816", "615 840 293"];
+  var ci = 0, codeEl = document.getElementById("artCode");
+  if (codeEl) setInterval(function(){ ci = (ci + 1) % codes.length; codeEl.textContent = codes[ci]; }, 4500);
+})();
+</script>
 <script src="/helpme/spake2.js" defer></script>
 <script src="/helpme/helpme.js" defer></script>
 </body>
