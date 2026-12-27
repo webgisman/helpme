@@ -5,6 +5,8 @@ Aide à distance gratuite et open source — chiffrée de bout en bout, rien à 
 
 https://guxos.com/helpme/
 
+![Guxos HelpMe — browser-based remote help for Windows](docs/preview.png)
+
 1. The person who needs help runs `HelpMe.exe` (Windows 10/11, 8 MB, no install). It shows a **9-digit code** and a link.
 2. The helper types the code at https://guxos.com/helpme/ (or opens the link) in any browser: PC, Mac, Linux, phone.
 3. The person helped must click **Yes** before anything is shared, and can press **Stop** at any time.
@@ -35,6 +37,13 @@ button that drops the code into the helper's inbox page.
 ```
 sh deploy/build.sh      # tests + build/HelpMe.exe + build/helpme-relay
 ```
+
+## Self-hosting the relay
+The WebSocket relay (`cmd/relay`) is a small Go binary packaged as a read-only Docker container (128 MB RAM limit, no database required). See [`deploy/docker-compose.yml`](deploy/docker-compose.yml):
+```
+cd deploy && docker compose up -d --build
+```
+Place it behind your reverse proxy (Traefik, Nginx, or Caddy) routing `/helpme/ws` to port `8080`, and serve `web/` as static files.
 
 ## Roadmap
 - macOS and Linux hosts, file transfer, push notifications for help channels, code signing
